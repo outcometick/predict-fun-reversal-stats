@@ -663,5 +663,12 @@
   "data/predict-fun/orderbook/BNB-5M/BNB-5M-predict-orderbook-2026-11-27.jsonl.gz": "f22f0b607178970af7bbc9b33ede0a95f25638ce2e98c0dc9a81e39b1b9fefdc",
   "data/predict-fun/markets/predict-markets-2026-11-27.jsonl.gz": "e202051ef83627c27d39397dfa021109aec25fa75f9f5a7acb1ab29ed7eb540c",
   "data/predict-fun/markets/predict-markets-2026-11-28.jsonl.gz": "57da374a30bfd3956d9eb075e335b165409e6e46e9d422f9bcf26933305b6c74"
+ },
+ "2026-11-28": {
+  "data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-28.jsonl.gz": "97c272b6b2735b5459a817ed797803fee86ef35046c32e23f36016c5cd5a9c38",
+  "data/predict-fun/orderbook/ETH-5M/ETH-5M-predict-orderbook-2026-11-28.jsonl.gz": "ebe5cb61864c5030cd33142a6b1a802e5bed375474b8b621bb8a7e97a0d96c63",
+  "data/predict-fun/orderbook/BNB-5M/BNB-5M-predict-orderbook-2026-11-28.jsonl.gz": "35b70fb828ec43b5588a8fcc9368869057f6df57bfb3fe05c79350a6579b2b67",
+  "data/predict-fun/markets/predict-markets-2026-11-28.jsonl.gz": "57da374a30bfd3956d9eb075e335b165409e6e46e9d422f9bcf26933305b6c74",
+  "data/predict-fun/markets/predict-markets-2026-11-29.jsonl.gz": "9fc46fb584c77b139a3ba432f24d6c1f0d727c7fb2ada9f3357b97d62f8303e1"
  }
 }
