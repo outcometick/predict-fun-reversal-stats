@@ -33,23 +33,23 @@
 <text class="t2" x="436.8" y="334" text-anchor="middle">98%</text>
 <text class="t2" x="545.6" y="334" text-anchor="middle">99%</text>
 <path class="ref" d="M110.4,113.8 L219.2,175.0 L328.0,217.6 L436.8,276.8 L545.6,294.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<line class="s1" x1="110.4" x2="110.4" y1="131.6" y2="123.5" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="219.2" x2="219.2" y1="189.4" y2="182.4" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="328.0" x2="328.0" y1="229.0" y2="223.0" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="436.8" x2="436.8" y1="285.6" y2="281.2" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="545.6" x2="545.6" y1="302.6" y2="259.6" stroke-width="2" stroke-linecap="round"/>
-<path class="s1" d="M110.4,127.6 L219.2,186.0 L328.0,226.0 L436.8,283.5 L545.6,288.5" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s1 ring" cx="110.4" cy="127.6" r="5" stroke-width="2"/>
-<text class="t1" x="118.4" y="121.6">8.66%</text>
-<circle class="s1 ring" cx="219.2" cy="186.0" r="5" stroke-width="2"/>
-<text class="t1" x="227.2" y="180.0">5.98%</text>
-<circle class="s1 ring" cx="328.0" cy="226.0" r="5" stroke-width="2"/>
-<text class="t1" x="336.0" y="220.0">4.13%</text>
-<circle class="s1 ring" cx="436.8" cy="283.5" r="5" stroke-width="2"/>
-<text class="t1" x="444.8" y="277.5">1.49%</text>
-<circle class="s1 ring" cx="545.6" cy="288.5" r="5" stroke-width="2"/>
-<text class="t1" x="553.6" y="282.5">1.27%</text>
+<line class="s1" x1="110.4" x2="110.4" y1="131.2" y2="123.1" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="219.2" x2="219.2" y1="189.1" y2="182.2" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="328.0" x2="328.0" y1="228.8" y2="222.7" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="436.8" x2="436.8" y1="285.4" y2="281.0" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="545.6" x2="545.6" y1="302.7" y2="260.1" stroke-width="2" stroke-linecap="round"/>
+<path class="s1" d="M110.4,127.2 L219.2,185.7 L328.0,225.8 L436.8,283.2 L545.6,288.6" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s1 ring" cx="110.4" cy="127.2" r="5" stroke-width="2"/>
+<text class="t1" x="118.4" y="121.2">8.68%</text>
+<circle class="s1 ring" cx="219.2" cy="185.7" r="5" stroke-width="2"/>
+<text class="t1" x="227.2" y="179.7">5.99%</text>
+<circle class="s1 ring" cx="328.0" cy="225.8" r="5" stroke-width="2"/>
+<text class="t1" x="336.0" y="219.8">4.14%</text>
+<circle class="s1 ring" cx="436.8" cy="283.2" r="5" stroke-width="2"/>
+<text class="t1" x="444.8" y="277.2">1.51%</text>
+<circle class="s1 ring" cx="545.6" cy="288.6" r="5" stroke-width="2"/>
+<text class="t1" x="553.6" y="282.6">1.26%</text>
 <text class="t2" x="559.6" y="308.2">implied (1 − p)</text>
-<text class="t2" x="559.6" y="284.5">realised</text>
+<text class="t2" x="559.6" y="284.6">realised</text>
 <text class="t2" x="56" y="352">threshold the favourite first reached (mid price) · bars: 95% Wilson interval</text>
 </svg>
