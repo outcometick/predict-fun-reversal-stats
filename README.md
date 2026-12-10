@@ -4,17 +4,17 @@
 
 In Predict.fun's 5-minute crypto Up/Down markets, once one side's price first reaches 90%, 93%, 95%, 98% or 99%, how often does that side still lose at the close? This repository answers that from tick-level order-book data and **updates itself every day**.
 
-**Coverage:** 2026-08-25 → 2026-12-07 (UTC), 105 days, 90,228 settled 5-minute markets across BTC, BNB, ETH. Last updated 2026-12-07.
+**Coverage:** 2026-08-25 → 2026-12-08 (UTC), 106 days, 91,091 settled 5-minute markets across BTC, BNB, ETH. Last updated 2026-12-08.
 
 ## Headline — all assets, mid price
 
 | favourite first reached | rounds that got there | favourite lost | reversal rate | 95% interval | avg price at trigger | win rate − price |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 90% | 87,398 | 7,584 | 8.68% | 8.49% – 8.87% | 0.9071 | 0.61 pp |
-| 93% | 84,240 | 5,045 | 5.99% | 5.83% – 6.15% | 0.9352 | 0.49 pp |
-| 95% | 79,043 | 3,276 | 4.14% | 4.01% – 4.29% | 0.9548 | 0.38 pp |
-| 98% | 55,846 | 841 | 1.51% | 1.41% – 1.61% | 0.9820 | 0.29 pp |
-| 99% | 557 | 7 | 1.26% | 0.61% – 2.57% | 0.9900 | -0.26 pp |
+| 90% | 88,246 | 7,649 | 8.67% | 8.48% – 8.86% | 0.9071 | 0.62 pp |
+| 93% | 85,069 | 5,088 | 5.98% | 5.82% – 6.14% | 0.9352 | 0.50 pp |
+| 95% | 79,841 | 3,300 | 4.13% | 4.00% – 4.27% | 0.9547 | 0.39 pp |
+| 98% | 56,473 | 846 | 1.50% | 1.40% – 1.60% | 0.9820 | 0.30 pp |
+| 99% | 561 | 7 | 1.25% | 0.61% – 2.55% | 0.9900 | -0.25 pp |
 
 ![realised vs implied reversal rate](charts/calibration.svg)
 
@@ -24,20 +24,20 @@ In Predict.fun's 5-minute crypto Up/Down markets, once one side's price first re
 
 | asset | 90% | 93% | 95% | 98% | 99% | rounds at 95% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **all** | 8.68% | 5.99% | 4.14% | 1.51% | 1.26% | 79,043 |
-| BTC | 8.39% | 5.73% | 3.83% | 1.43% | 1.30% | 28,884 |
-| BNB | 8.56% | 5.96% | 4.37% | 2.03% | 2.13% | 21,272 |
-| ETH | 9.07% | 6.27% | 4.30% | 1.41% | 0.99% | 28,887 |
+| **all** | 8.67% | 5.98% | 4.13% | 1.50% | 1.25% | 79,841 |
+| BTC | 8.38% | 5.73% | 3.82% | 1.42% | 1.29% | 29,167 |
+| BNB | 8.56% | 5.96% | 4.36% | 2.01% | 2.13% | 21,511 |
+| ETH | 9.05% | 6.25% | 4.28% | 1.40% | 0.98% | 29,163 |
 
 ## By price basis — all assets
 
 | threshold | mid | best bid |
 | --- | ---: | ---: |
-| 90% | 8.68% | 7.60% |
-| 93% | 5.99% | 5.01% |
-| 95% | 4.14% | 3.29% |
-| 98% | 1.51% | 1.10% |
-| 99% | 1.26% | 0.59% |
+| 90% | 8.67% | 7.60% |
+| 93% | 5.98% | 5.00% |
+| 95% | 4.13% | 3.28% |
+| 98% | 1.50% | 1.10% |
+| 99% | 1.25% | 0.58% |
 
 ## Over time
 
