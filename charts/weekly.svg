@@ -35,12 +35,12 @@
 <text class="t2" x="413.0" y="334" text-anchor="middle">2026-11-02</text>
 <text class="t2" x="481.0" y="334" text-anchor="middle">2026-11-16</text>
 <text class="t2" x="549.0" y="334" text-anchor="middle">2026-11-30</text>
-<path class="s1" d="M73.0,93.9 L107.0,103.8 L141.0,126.7 L175.0,135.6 L209.0,137.4 L243.0,136.0 L277.0,119.2 L311.0,141.8 L345.0,152.3 L379.0,143.4 L413.0,108.4 L447.0,120.2 L481.0,122.4 L515.0,140.7 L549.0,125.8 L583.0,107.5" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s1" cx="583.0" cy="107.5" r="4" stroke="none"/>
-<text class="t1" x="593.0" y="111.5">90%</text>
-<path class="s2" d="M73.0,225.8 L107.0,230.8 L141.0,234.1 L175.0,228.8 L209.0,234.4 L243.0,223.8 L277.0,220.3 L311.0,227.1 L345.0,231.4 L379.0,223.1 L413.0,204.1 L447.0,216.4 L481.0,225.0 L515.0,240.0 L549.0,227.3 L583.0,219.3" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s2" cx="583.0" cy="219.3" r="4" stroke="none"/>
-<text class="t1" x="593.0" y="223.3">95%</text>
+<path class="s1" d="M73.0,93.9 L107.0,103.8 L141.0,126.7 L175.0,135.6 L209.0,137.4 L243.0,136.0 L277.0,119.2 L311.0,141.8 L345.0,152.3 L379.0,143.4 L413.0,108.4 L447.0,120.2 L481.0,122.4 L515.0,140.7 L549.0,125.8 L583.0,115.6" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s1" cx="583.0" cy="115.6" r="4" stroke="none"/>
+<text class="t1" x="593.0" y="119.6">90%</text>
+<path class="s2" d="M73.0,225.8 L107.0,230.8 L141.0,234.1 L175.0,228.8 L209.0,234.4 L243.0,223.8 L277.0,220.3 L311.0,227.1 L345.0,231.4 L379.0,223.1 L413.0,204.1 L447.0,216.4 L481.0,225.0 L515.0,240.0 L549.0,227.3 L583.0,221.2" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s2" cx="583.0" cy="221.2" r="4" stroke="none"/>
+<text class="t1" x="593.0" y="225.2">95%</text>
 <path class="s3" d="M73.0,316.0 L379.0,287.0 L413.0,290.2 L447.0,212.4 L481.0,316.0 L515.0,316.0 L549.0,316.0 L583.0,316.0" fill="none" stroke-width="2" stroke-linejoin="round"/>
 <circle class="s3" cx="583.0" cy="316.0" r="4" stroke="none"/>
 <text class="t1" x="593.0" y="320.0">99%</text>
