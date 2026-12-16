@@ -4,16 +4,16 @@
 
 In Predict.fun's 5-minute crypto Up/Down markets, once one side's price first reaches 90%, 93%, 95%, 98% or 99%, how often does that side still lose at the close? This repository answers that from tick-level order-book data and **updates itself every day**.
 
-**Coverage:** 2026-08-25 → 2026-12-13 (UTC), 111 days, 95,379 settled 5-minute markets across BTC, BNB, ETH. Last updated 2026-12-13.
+**Coverage:** 2026-08-25 → 2026-12-14 (UTC), 112 days, 96,241 settled 5-minute markets across BTC, BNB, ETH. Last updated 2026-12-14.
 
 ## Headline — all assets, mid price
 
 | favourite first reached | rounds that got there | favourite lost | reversal rate | 95% interval | avg price at trigger | win rate − price |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 90% | 92,471 | 8,048 | 8.70% | 8.52% – 8.89% | 0.9070 | 0.59 pp |
-| 93% | 89,234 | 5,357 | 6.00% | 5.85% – 6.16% | 0.9351 | 0.48 pp |
-| 95% | 83,834 | 3,471 | 4.14% | 4.01% – 4.28% | 0.9547 | 0.39 pp |
-| 98% | 59,516 | 901 | 1.51% | 1.42% – 1.61% | 0.9821 | 0.28 pp |
+| 90% | 93,319 | 8,122 | 8.70% | 8.52% – 8.89% | 0.9070 | 0.60 pp |
+| 93% | 90,071 | 5,407 | 6.00% | 5.85% – 6.16% | 0.9351 | 0.49 pp |
+| 95% | 84,663 | 3,511 | 4.15% | 4.01% – 4.28% | 0.9547 | 0.39 pp |
+| 98% | 60,185 | 913 | 1.52% | 1.42% – 1.62% | 0.9821 | 0.27 pp |
 | 99% | 561 | 7 | 1.25% | 0.61% – 2.55% | 0.9900 | -0.25 pp |
 
 ![realised vs implied reversal rate](charts/calibration.svg)
@@ -24,10 +24,10 @@ In Predict.fun's 5-minute crypto Up/Down markets, once one side's price first re
 
 | asset | 90% | 93% | 95% | 98% | 99% | rounds at 95% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **all** | 8.70% | 6.00% | 4.14% | 1.51% | 1.25% | 83,834 |
-| BTC | 8.40% | 5.76% | 3.84% | 1.43% | 1.29% | 30,564 |
-| BNB | 8.62% | 5.98% | 4.38% | 2.01% | 2.13% | 22,727 |
-| ETH | 9.08% | 6.26% | 4.26% | 1.43% | 0.98% | 30,543 |
+| **all** | 8.70% | 6.00% | 4.15% | 1.52% | 1.25% | 84,663 |
+| BTC | 8.40% | 5.76% | 3.84% | 1.43% | 1.29% | 30,840 |
+| BNB | 8.64% | 6.00% | 4.39% | 2.00% | 2.13% | 23,001 |
+| ETH | 9.06% | 6.25% | 4.27% | 1.44% | 0.98% | 30,822 |
 
 ## By price basis — all assets
 
@@ -35,8 +35,8 @@ In Predict.fun's 5-minute crypto Up/Down markets, once one side's price first re
 | --- | ---: | ---: |
 | 90% | 8.70% | 7.65% |
 | 93% | 6.00% | 5.05% |
-| 95% | 4.14% | 3.30% |
-| 98% | 1.51% | 1.12% |
+| 95% | 4.15% | 3.31% |
+| 98% | 1.52% | 1.12% |
 | 99% | 1.25% | 0.60% |
 
 ## Over time

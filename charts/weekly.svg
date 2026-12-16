@@ -27,22 +27,23 @@
 <text class="t2" x="48" y="102.4" text-anchor="end">10%</text>
 <line class="grid" x1="56" x2="600" y1="44.0" y2="44.0" stroke-width="1"/>
 <text class="t2" x="48" y="48.0" text-anchor="end">12.5%</text>
-<text class="t2" x="73.0" y="334" text-anchor="middle">2026-08-24</text>
-<text class="t2" x="141.0" y="334" text-anchor="middle">2026-09-07</text>
-<text class="t2" x="209.0" y="334" text-anchor="middle">2026-09-21</text>
-<text class="t2" x="277.0" y="334" text-anchor="middle">2026-10-05</text>
-<text class="t2" x="345.0" y="334" text-anchor="middle">2026-10-19</text>
-<text class="t2" x="413.0" y="334" text-anchor="middle">2026-11-02</text>
-<text class="t2" x="481.0" y="334" text-anchor="middle">2026-11-16</text>
-<text class="t2" x="549.0" y="334" text-anchor="middle">2026-11-30</text>
-<path class="s1" d="M73.0,93.9 L107.0,103.8 L141.0,126.7 L175.0,135.6 L209.0,137.4 L243.0,136.0 L277.0,119.2 L311.0,141.8 L345.0,152.3 L379.0,143.4 L413.0,108.4 L447.0,120.2 L481.0,122.4 L515.0,140.7 L549.0,125.8 L583.0,111.9" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s1" cx="583.0" cy="111.9" r="4" stroke="none"/>
-<text class="t1" x="593.0" y="115.9">90%</text>
-<path class="s2" d="M73.0,225.8 L107.0,230.8 L141.0,234.1 L175.0,228.8 L209.0,234.4 L243.0,223.8 L277.0,220.3 L311.0,227.1 L345.0,231.4 L379.0,223.1 L413.0,204.1 L447.0,216.4 L481.0,225.0 L515.0,240.0 L549.0,227.3 L583.0,224.0" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s2" cx="583.0" cy="224.0" r="4" stroke="none"/>
-<text class="t1" x="593.0" y="228.0">95%</text>
-<path class="s3" d="M73.0,316.0 L379.0,287.0 L413.0,290.2 L447.0,212.4 L481.0,316.0 L515.0,316.0 L549.0,316.0 L583.0,316.0" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s3" cx="583.0" cy="316.0" r="4" stroke="none"/>
-<text class="t1" x="593.0" y="320.0">99%</text>
+<text class="t2" x="72.0" y="334" text-anchor="middle">2026-08-24</text>
+<text class="t2" x="136.0" y="334" text-anchor="middle">2026-09-07</text>
+<text class="t2" x="200.0" y="334" text-anchor="middle">2026-09-21</text>
+<text class="t2" x="264.0" y="334" text-anchor="middle">2026-10-05</text>
+<text class="t2" x="328.0" y="334" text-anchor="middle">2026-10-19</text>
+<text class="t2" x="392.0" y="334" text-anchor="middle">2026-11-02</text>
+<text class="t2" x="456.0" y="334" text-anchor="middle">2026-11-16</text>
+<text class="t2" x="520.0" y="334" text-anchor="middle">2026-11-30</text>
+<text class="t2" x="584.0" y="334" text-anchor="middle">2026-12-14</text>
+<path class="s1" d="M72.0,93.9 L104.0,103.8 L136.0,126.7 L168.0,135.6 L200.0,137.4 L232.0,136.0 L264.0,119.2 L296.0,141.8 L328.0,152.3 L360.0,143.4 L392.0,108.4 L424.0,120.2 L456.0,122.4 L488.0,140.7 L520.0,125.8 L552.0,111.9 L584.0,126.1" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s1" cx="584.0" cy="126.1" r="4" stroke="none"/>
+<text class="t1" x="594.0" y="130.1">90%</text>
+<path class="s2" d="M72.0,225.8 L104.0,230.8 L136.0,234.1 L168.0,228.8 L200.0,234.4 L232.0,223.8 L264.0,220.3 L296.0,227.1 L328.0,231.4 L360.0,223.1 L392.0,204.1 L424.0,216.4 L456.0,225.0 L488.0,240.0 L520.0,227.3 L552.0,224.0 L584.0,211.0" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s2" cx="584.0" cy="211.0" r="4" stroke="none"/>
+<text class="t1" x="594.0" y="215.0">95%</text>
+<path class="s3" d="M72.0,316.0 L360.0,287.0 L392.0,290.2 L424.0,212.4 L456.0,316.0 L488.0,316.0 L520.0,316.0 L552.0,316.0" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s3" cx="552.0" cy="316.0" r="4" stroke="none"/>
+<text class="t1" x="562.0" y="320.0">99%</text>
 <text class="t2" x="56" y="352">week starting (Monday, UTC) · all assets · mid price</text>
 </svg>
