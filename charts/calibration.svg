@@ -33,16 +33,16 @@
 <text class="t2" x="436.8" y="334" text-anchor="middle">98%</text>
 <text class="t2" x="545.6" y="334" text-anchor="middle">99%</text>
 <path class="ref" d="M110.4,113.4 L219.2,174.8 L328.0,217.2 L436.8,277.3 L545.6,294.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<line class="s1" x1="110.4" x2="110.4" y1="131.6" y2="124.0" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="219.2" x2="219.2" y1="189.7" y2="183.2" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="328.0" x2="328.0" y1="229.3" y2="223.7" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="436.8" x2="436.8" y1="285.0" y2="280.9" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="110.4" x2="110.4" y1="131.7" y2="124.1" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="219.2" x2="219.2" y1="189.8" y2="183.3" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="328.0" x2="328.0" y1="229.4" y2="223.7" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="436.8" x2="436.8" y1="285.1" y2="281.1" stroke-width="2" stroke-linecap="round"/>
 <line class="s1" x1="545.6" x2="545.6" y1="302.8" y2="260.4" stroke-width="2" stroke-linecap="round"/>
-<path class="s1" d="M110.4,127.8 L219.2,186.5 L328.0,226.6 L436.8,283.1 L545.6,288.8" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s1 ring" cx="110.4" cy="127.8" r="5" stroke-width="2"/>
-<text class="t1" x="118.4" y="121.8">8.65%</text>
-<circle class="s1 ring" cx="219.2" cy="186.5" r="5" stroke-width="2"/>
-<text class="t1" x="227.2" y="180.5">5.95%</text>
+<path class="s1" d="M110.4,127.9 L219.2,186.6 L328.0,226.6 L436.8,283.1 L545.6,288.8" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s1 ring" cx="110.4" cy="127.9" r="5" stroke-width="2"/>
+<text class="t1" x="118.4" y="121.9">8.64%</text>
+<circle class="s1 ring" cx="219.2" cy="186.6" r="5" stroke-width="2"/>
+<text class="t1" x="227.2" y="180.6">5.95%</text>
 <circle class="s1 ring" cx="328.0" cy="226.6" r="5" stroke-width="2"/>
 <text class="t1" x="336.0" y="220.6">4.11%</text>
 <circle class="s1 ring" cx="436.8" cy="283.1" r="5" stroke-width="2"/>
