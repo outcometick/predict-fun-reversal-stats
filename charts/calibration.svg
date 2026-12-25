@@ -33,20 +33,20 @@
 <text class="t2" x="436.8" y="334" text-anchor="middle">98%</text>
 <text class="t2" x="545.6" y="334" text-anchor="middle">99%</text>
 <path class="ref" d="M110.4,113.4 L219.2,174.8 L328.0,217.2 L436.8,277.3 L545.6,294.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<line class="s1" x1="110.4" x2="110.4" y1="131.7" y2="124.1" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="219.2" x2="219.2" y1="189.8" y2="183.3" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="328.0" x2="328.0" y1="229.4" y2="223.7" stroke-width="2" stroke-linecap="round"/>
-<line class="s1" x1="436.8" x2="436.8" y1="285.1" y2="281.1" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="110.4" x2="110.4" y1="132.1" y2="124.6" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="219.2" x2="219.2" y1="190.1" y2="183.7" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="328.0" x2="328.0" y1="229.7" y2="224.1" stroke-width="2" stroke-linecap="round"/>
+<line class="s1" x1="436.8" x2="436.8" y1="285.3" y2="281.3" stroke-width="2" stroke-linecap="round"/>
 <line class="s1" x1="545.6" x2="545.6" y1="302.8" y2="260.4" stroke-width="2" stroke-linecap="round"/>
-<path class="s1" d="M110.4,127.9 L219.2,186.6 L328.0,226.6 L436.8,283.1 L545.6,288.8" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s1 ring" cx="110.4" cy="127.9" r="5" stroke-width="2"/>
-<text class="t1" x="118.4" y="121.9">8.64%</text>
-<circle class="s1 ring" cx="219.2" cy="186.6" r="5" stroke-width="2"/>
-<text class="t1" x="227.2" y="180.6">5.95%</text>
-<circle class="s1 ring" cx="328.0" cy="226.6" r="5" stroke-width="2"/>
-<text class="t1" x="336.0" y="220.6">4.11%</text>
-<circle class="s1 ring" cx="436.8" cy="283.1" r="5" stroke-width="2"/>
-<text class="t1" x="444.8" y="277.1">1.51%</text>
+<path class="s1" d="M110.4,128.4 L219.2,187.0 L328.0,226.9 L436.8,283.4 L545.6,288.8" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s1 ring" cx="110.4" cy="128.4" r="5" stroke-width="2"/>
+<text class="t1" x="118.4" y="122.4">8.62%</text>
+<circle class="s1 ring" cx="219.2" cy="187.0" r="5" stroke-width="2"/>
+<text class="t1" x="227.2" y="181.0">5.93%</text>
+<circle class="s1 ring" cx="328.0" cy="226.9" r="5" stroke-width="2"/>
+<text class="t1" x="336.0" y="220.9">4.09%</text>
+<circle class="s1 ring" cx="436.8" cy="283.4" r="5" stroke-width="2"/>
+<text class="t1" x="444.8" y="277.4">1.50%</text>
 <circle class="s1 ring" cx="545.6" cy="288.8" r="5" stroke-width="2"/>
 <text class="t1" x="553.6" y="282.8">1.25%</text>
 <text class="t2" x="559.6" y="308.2">implied (1 − p)</text>
