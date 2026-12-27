@@ -79,11 +79,17 @@ class Tally:
         self.px += px
 
 
-def stc_bucket(seconds_left: float):
+def stc_buckets(round_sec: int = 300):
+    """Seconds-to-close buckets for markets ``round_sec`` long: the 5-minute
+    set, continued in 5-minute steps for longer markets."""
+    return STC_BUCKETS + tuple((lo, lo + 300) for lo in range(300, round_sec, 300))
+
+
+def stc_bucket(seconds_left: float, buckets=STC_BUCKETS):
     """Bucket label for seconds from the trigger to the close. A trigger at the
-    open itself (exactly 300 s left) belongs to the last bucket."""
-    for lo, hi in STC_BUCKETS:
-        if lo <= seconds_left < hi or (hi == STC_BUCKETS[-1][1] and seconds_left == hi):
+    open itself (the whole market left) belongs to the last bucket."""
+    for lo, hi in buckets:
+        if lo <= seconds_left < hi or (hi == buckets[-1][1] and seconds_left == hi):
             return f"{lo}-{hi}"
     return None
 
@@ -98,11 +104,12 @@ def _write(path, header, rows):
     os.replace(tmp, path)
 
 
-def summarise(rows):
+def summarise(rows, round_sec: int = 300):
     """Compute every table in ONE pass over ``rows`` (any iterable), holding
     only counters -- memory does not grow with the length of the history.
     Returns {name: (header, rows)} plus 'meta'."""
     bases = None
+    buckets = stc_buckets(round_sec)
     per_day = defaultdict(Tally)       # (date, asset, t) -> mid tally
     per_basis = defaultdict(Tally)     # (basis, asset, t)
     per_hour = defaultdict(Tally)      # (hour, asset, t)
@@ -158,7 +165,7 @@ def summarise(rows):
                     if b == MAIN:
                         per_day[(d, x, t)].add(rev, h[2])
                         per_hour[(hour, x, t)].add(rev, h[2])
-                        bucket = stc_bucket((end_ms - h[1]) / 1000)
+                        bucket = stc_bucket((end_ms - h[1]) / 1000, buckets)
                         if bucket is not None:
                             per_stc[(bucket, x, t)].add(rev, h[2])
 
@@ -261,7 +268,7 @@ def summarise(rows):
     tables["by_seconds_to_close"] = (
         ["asset", "threshold_pct", "seconds_to_close", "triggered", "reversed", "reversal_rate_pct"],
         [[a, tkey(t), f"{lo}-{hi}", x.n, x.k, pct(rate(x.k, x.n))]
-         for a in assets for t in THRESHOLDS for lo, hi in STC_BUCKETS
+         for a in assets for t in THRESHOLDS for lo, hi in buckets
          for x in [per_stc.get((f"{lo}-{hi}", a, t)) or Tally()]],
     )
     tables["by_loser_peak"] = (

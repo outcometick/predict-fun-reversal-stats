@@ -1,19 +1,19 @@
 # Predict.fun 5 分钟涨跌盘：概率到 90–99% 的一方有多大概率翻车？
 
-[English](README.md) · 数据来源：[outcometick](https://outcometick.com/zh?utm_source=github&utm_medium=readme&utm_campaign=reversal-stats) · 姊妹仓库：[Polymarket 反转统计](https://github.com/outcometick/polymarket-reversal-stats)
+[English](README.md) · 数据来源：[outcometick](https://outcometick.com/zh?utm_source=github&utm_medium=readme&utm_campaign=reversal-stats) · 姊妹仓库：[Polymarket（5 分钟）](https://github.com/outcometick/polymarket-reversal-stats)、[Kalshi（15 分钟）](https://github.com/outcometick/kalshi-reversal-stats)
 
 Predict.fun 的 5 分钟加密货币涨跌盘里，一方价格首次到 90%、93%、95%、98%、99% 之后，收盘时它仍然输掉的比例有多高？本仓库用逐笔盘口数据统计这个问题，**每天自动更新**。
 
-**覆盖范围：** 2026-08-25 → 2026-12-24（UTC），共 122 天，BTC, BNB, ETH 合计 104,695 个已结算的 5 分钟市场。最近更新 2026-12-24。
+**覆盖范围：** 2026-08-25 → 2026-12-25（UTC），共 123 天，BTC, BNB, ETH 合计 105,535 个已结算的 5 分钟市场。最近更新 2026-12-25。
 
 ## 总览：全币种，中价口径
 
 | 领先方首次到达 | 到达的局数 | 领先方输掉 | 反转率 | 95% 区间 | 触发时平均价 | 胜率 − 价格 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 90% | 101,713 | 8,751 | 8.60% | 8.43% – 8.78% | 0.9069 | 0.71 pp |
-| 93% | 98,381 | 5,814 | 5.91% | 5.76% – 6.06% | 0.9351 | 0.58 pp |
-| 95% | 92,842 | 3,786 | 4.08% | 3.95% – 4.21% | 0.9546 | 0.46 pp |
-| 98% | 67,275 | 1,005 | 1.49% | 1.41% – 1.59% | 0.9822 | 0.29 pp |
+| 90% | 102,546 | 8,822 | 8.60% | 8.43% – 8.78% | 0.9069 | 0.71 pp |
+| 93% | 99,204 | 5,859 | 5.91% | 5.76% – 6.05% | 0.9350 | 0.59 pp |
+| 95% | 93,649 | 3,819 | 4.08% | 3.95% – 4.21% | 0.9546 | 0.46 pp |
+| 98% | 67,946 | 1,015 | 1.49% | 1.41% – 1.59% | 0.9822 | 0.29 pp |
 | 99% | 561 | 7 | 1.25% | 0.61% – 2.55% | 0.9900 | -0.25 pp |
 
 ![实际反转率与价格隐含反转率](charts/calibration.svg)
@@ -24,16 +24,16 @@ Predict.fun 的 5 分钟加密货币涨跌盘里，一方价格首次到 90%、9
 
 | 币种 | 90% | 93% | 95% | 98% | 99% | 95% 触发局数 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **合计** | 8.60% | 5.91% | 4.08% | 1.49% | 1.25% | 92,842 |
-| BTC | 8.38% | 5.74% | 3.84% | 1.45% | 1.29% | 33,668 |
-| BNB | 8.41% | 5.76% | 4.19% | 1.75% | 2.13% | 25,581 |
-| ETH | 9.02% | 6.21% | 4.23% | 1.44% | 0.98% | 33,593 |
+| **合计** | 8.60% | 5.91% | 4.08% | 1.49% | 1.25% | 93,649 |
+| BTC | 8.39% | 5.75% | 3.85% | 1.46% | 1.29% | 33,949 |
+| BNB | 8.39% | 5.75% | 4.17% | 1.73% | 2.13% | 25,831 |
+| ETH | 9.01% | 6.20% | 4.23% | 1.44% | 0.98% | 33,869 |
 
 ## 分价格口径：全币种
 
 | 阈值 | 中价 | 买一 |
 | --- | ---: | ---: |
-| 90% | 8.60% | 7.59% |
+| 90% | 8.60% | 7.60% |
 | 93% | 5.91% | 5.01% |
 | 95% | 4.08% | 3.29% |
 | 98% | 1.49% | 1.12% |
@@ -88,4 +88,4 @@ python -m reversal_stats extract --venue predict --data ./archive --from <起始
 
 ## 数据与许可
 
-市场数据：[outcometick](https://outcometick.com/zh?utm_source=github&utm_medium=readme&utm_campaign=reversal-stats) —— Polymarket 与 Predict.fun 加密涨跌盘逐笔归档（盘口、成交、结算价流），提供免费样本日和托管回测。统计结果与 rounds：CC BY 4.0，署名「outcometick」。代码：MIT。
+市场数据：[outcometick](https://outcometick.com/zh?utm_source=github&utm_medium=readme&utm_campaign=reversal-stats) —— Polymarket、Predict.fun 与 Kalshi 加密涨跌盘逐笔归档（盘口、成交、结算价流），提供免费样本日和托管回测。统计结果与 rounds：CC BY 4.0，署名「outcometick」。代码：MIT。

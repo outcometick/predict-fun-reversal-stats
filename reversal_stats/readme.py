@@ -11,13 +11,17 @@ UTM = "?utm_source=github&utm_medium=readme&utm_campaign=reversal-stats"
 REPO = {
     "polymarket": "https://github.com/outcometick/polymarket-reversal-stats",
     "predict": "https://github.com/outcometick/predict-fun-reversal-stats",
+    "kalshi": "https://github.com/outcometick/kalshi-reversal-stats",
 }
 SAMPLE = {
     "polymarket": ("https://github.com/outcometick/polymarket-tick-data-samples/releases/latest/download/polymarket-data-samples.tar.gz", "polymarket-data-samples"),
     "predict": ("https://github.com/outcometick/predict.fun-data-samples/releases/latest/download/predict-fun-data-samples.tar.gz", "predict-fun-data-samples"),
+    "kalshi": ("https://github.com/outcometick/kalshi-data-samples/releases/latest/download/kalshi-data-samples.tar.gz", "kalshi-data-samples"),
 }
-NAME = {"polymarket": "Polymarket", "predict": "Predict.fun"}
-OTHER = {"polymarket": "predict", "predict": "polymarket"}
+NAME = {"polymarket": "Polymarket", "predict": "Predict.fun", "kalshi": "Kalshi"}
+# Market length per venue: chart label, and the wording in each language.
+LABEL = {"polymarket": "5m", "predict": "5m", "kalshi": "15m"}
+LENGTH = {"en": {"5m": "5-minute", "15m": "15-minute"}, "zh": {"5m": "5 分钟", "15m": "15 分钟"}}
 
 FILES = [
     ("summary", "per asset × threshold: triggers, reversals, rate, 95% Wilson interval, average trigger price, win rate minus price",
@@ -96,19 +100,34 @@ def render(venue, tables, lang, updated):
     assets = m["assets"]
     bases = m["bases"]
     name = NAME[venue]
-    other = OTHER[venue]
+    others = [v for v in NAME if v != venue]
+    sisters_en = ", ".join(f"[{NAME[v]} ({LABEL[v]})]({REPO[v]})" for v in others)
+    sisters_zh = "、".join(f"[{NAME[v]}（{LENGTH['zh'][LABEL[v]]}）]({REPO[v]})" for v in others)
+    length = LENGTH[lang][LABEL[venue]]
     sample_url, sample_dir = SAMPLE[venue]
     site = f"{SITE}{'/zh' if lang == 'zh' else ''}{UTM}"
     files = "\n".join(f"- [`results/{f}.csv`](results/{f}.csv) — {en if lang == 'en' else zh}" for f, en, zh in FILES)
     flat_en = ("A flat close is a **push** on Predict.fun (both sides are refunded), so those rounds are left out."
-               if venue == "predict" else "Flat closes (rare) are left out.")
+               if venue == "predict" else
+               "A Kalshi market settles yes when the index is at or above its strike and no otherwise, so there is no flat close."
+               if venue == "kalshi" else "Flat closes (rare) are left out.")
     flat_zh = ("Predict.fun 上收盘价等于开盘价算 **push**（两边退款），这些局不计入。"
-               if venue == "predict" else "极少数平局不计入。")
+               if venue == "predict" else
+               "Kalshi 的市场在指数不低于行权价时结算为 yes，否则为 no，所以没有平局。"
+               if venue == "kalshi" else "极少数平局不计入。")
     basis_en = ("Three price bases: **mid** = (best bid + best ask) / 2, **best bid**, and **trade** = the price of a print. "
                 "Up and Down each have their own order book." if venue == "polymarket" else
+                "Three price bases: **mid**, **best bid**, and **trade** = the price of a print. A Kalshi book is bids on both outcomes: "
+                "Up is yes and Down is no, and a yes ask at p is a no bid at 1 − p, so mid = (yes bid + 1 − no bid) / 2 for Up and its mirror for Down. "
+                "One contract trades, so every print prices both sides (yes price for Up, no price for Down). "
+                "The top of book is rebuilt from Kalshi's snapshot and the changes after it." if venue == "kalshi" else
                 "Two price bases: **mid** and **best bid**. Predict.fun publishes one book per market (the Up side); Down is its mirror "
                 "(a Down bid at 1 − p is an Up ask at p). There is no trade tape on Predict.fun, so there is no trade basis.")
     basis_zh = ("三种价格口径：**中价** =（买一 + 卖一）/ 2、**买一**、**成交价**。Up 和 Down 各有自己的盘口。" if venue == "polymarket" else
+                "三种价格口径：**中价**、**买一**、**成交价**。Kalshi 的盘口是两个结果各自的买单：Up 即 yes、Down 即 no，"
+                "yes 以 p 卖出等于 no 以 1 − p 买入，所以 Up 的中价 =（yes 买一 + 1 − no 买一）/ 2，Down 是它的镜像。"
+                "成交的是同一份合约，所以每笔成交同时给两边定价（Up 用 yes 价，Down 用 no 价）。"
+                "盘口顶部由 Kalshi 的快照和其后的变动重建。" if venue == "kalshi" else
                 "两种价格口径：**中价**、**买一**。Predict.fun 每个市场只有一本盘口（Up 方），Down 是它的镜像"
                 "（Down 以 1 − p 买入等于 Up 以 p 卖出）。Predict.fun 不公布成交流，所以没有成交价口径。")
     basis_en += (" Mid is counted only while both sides are quoted: a book with no ask is skipped rather than priced as 1.0."
@@ -117,18 +136,21 @@ def render(venue, tables, lang, updated):
     basis_zh += ("中价只在买卖两边都有报价时计算：没有卖单的盘口直接跳过，不按 1.0 算。"
                  "所以中价到 99% 要求卖一高于 0.99，只有不足一美分的小档位才会出现，99% 中价那一行局数很少；看 99% 请用买一口径。")
     src_en = ("best_bid_ask (unthrottled top of book), last_trade_price and markets" if venue == "polymarket"
-              else "orderbook snapshots and markets")
-    src_zh = ("best_bid_ask（未抽稀的盘口顶部）、last_trade_price、markets" if venue == "polymarket" else "orderbook 快照、markets")
-    fetch_flag = "polymarket" if venue == "polymarket" else "predict"
+              else "orderbook (that day's file and the one before it: a market that opens at 00:00 UTC has its snapshot in the previous day's file, so with a single sample day that one market gets no quotes), trades and markets"
+              if venue == "kalshi" else "orderbook snapshots and markets")
+    src_zh = ("best_bid_ask（未抽稀的盘口顶部）、last_trade_price、markets" if venue == "polymarket"
+              else "orderbook（当天和前一天的文件：UTC 0 点开盘的市场，快照在前一天的文件里，所以只有一个样本日时这一局没有报价）、trades、markets"
+              if venue == "kalshi" else "orderbook 快照、markets")
+    fetch_flag = venue
 
     if lang == "en":
-        return f"""# {name} 5-minute Up/Down: how often does a 90–99% favourite lose?
+        return f"""# {name} {length} Up/Down: how often does a 90–99% favourite lose?
 
-[中文](README.zh-CN.md) · Data: [outcometick]({site}) · Sister repo: [{NAME[other]} reversal stats]({REPO[other]})
+[中文](README.zh-CN.md) · Data: [outcometick]({site}) · Sister repos: {sisters_en}
 
-In {name}'s 5-minute crypto Up/Down markets, once one side's price first reaches 90%, 93%, 95%, 98% or 99%, how often does that side still lose at the close? This repository answers that from tick-level order-book data and **updates itself every day**.
+In {name}'s {length} crypto Up/Down markets, once one side's price first reaches 90%, 93%, 95%, 98% or 99%, how often does that side still lose at the close? This repository answers that from tick-level order-book data and **updates itself every day**.
 
-**Coverage:** {m['first_day']} → {m['last_day']} (UTC), {m['days']} days, {m['settled_rounds']:,} settled 5-minute markets across {', '.join(assets)}. Last updated {updated}.
+**Coverage:** {m['first_day']} → {m['last_day']} (UTC), {m['days']} days, {m['settled_rounds']:,} settled {length} markets across {', '.join(assets)}. Last updated {updated}.
 
 ## Headline — all assets, mid price
 
@@ -158,7 +180,7 @@ Every table is computed from [`rounds/`](rounds/): one gzip CSV per UTC day, one
 
 ## Definitions
 
-- **Round**: one 5-minute market, assigned to the UTC day it opens.
+- **Round**: one {length} market, assigned to the UTC day it opens.
 - **Trigger**: the first moment inside the market's window when either side's price on the chosen basis is ≥ the threshold. That side is the favourite.
 - **Reversal**: the favourite lost at settlement.
 - {basis_en}
@@ -187,15 +209,15 @@ Inputs per day: {src_en}, as delivered by the [outcometick]({site}) archive. The
 
 ## Data and license
 
-Market data: [outcometick]({site}) — tick-level Polymarket and Predict.fun crypto Up/Down archives (order books, trades, settlement feeds), free sample days, and a hosted backtester. Results and rounds: CC BY 4.0, attribution "outcometick". Code: MIT.
+Market data: [outcometick]({site}) — tick-level Polymarket, Predict.fun and Kalshi crypto Up/Down archives (order books, trades, settlement feeds), free sample days, and a hosted backtester. Results and rounds: CC BY 4.0, attribution "outcometick". Code: MIT.
 """
-    return f"""# {name} 5 分钟涨跌盘：概率到 90–99% 的一方有多大概率翻车？
+    return f"""# {name} {length}涨跌盘：概率到 90–99% 的一方有多大概率翻车？
 
-[English](README.md) · 数据来源：[outcometick]({site}) · 姊妹仓库：[{NAME[other]} 反转统计]({REPO[other]})
+[English](README.md) · 数据来源：[outcometick]({site}) · 姊妹仓库：{sisters_zh}
 
-{name} 的 5 分钟加密货币涨跌盘里，一方价格首次到 90%、93%、95%、98%、99% 之后，收盘时它仍然输掉的比例有多高？本仓库用逐笔盘口数据统计这个问题，**每天自动更新**。
+{name} 的 {length}加密货币涨跌盘里，一方价格首次到 90%、93%、95%、98%、99% 之后，收盘时它仍然输掉的比例有多高？本仓库用逐笔盘口数据统计这个问题，**每天自动更新**。
 
-**覆盖范围：** {m['first_day']} → {m['last_day']}（UTC），共 {m['days']} 天，{', '.join(assets)} 合计 {m['settled_rounds']:,} 个已结算的 5 分钟市场。最近更新 {updated}。
+**覆盖范围：** {m['first_day']} → {m['last_day']}（UTC），共 {m['days']} 天，{', '.join(assets)} 合计 {m['settled_rounds']:,} 个已结算的 {length}市场。最近更新 {updated}。
 
 ## 总览：全币种，中价口径
 
@@ -225,7 +247,7 @@ Market data: [outcometick]({site}) — tick-level Polymarket and Predict.fun cry
 
 ## 口径
 
-- **局**：一个 5 分钟市场，按开盘时刻归入 UTC 日。
+- **局**：一个 {length}市场，按开盘时刻归入 UTC 日。
 - **触发**：市场窗口内，任一方在所选口径下价格 ≥ 阈值的第一个时刻；这一方即「领先方」。
 - **反转**：领先方在结算时输掉。
 - {basis_zh}
@@ -254,5 +276,5 @@ python -m reversal_stats extract --venue {fetch_flag} --data ./archive --from <�
 
 ## 数据与许可
 
-市场数据：[outcometick]({site}) —— Polymarket 与 Predict.fun 加密涨跌盘逐笔归档（盘口、成交、结算价流），提供免费样本日和托管回测。统计结果与 rounds：CC BY 4.0，署名「outcometick」。代码：MIT。
+市场数据：[outcometick]({site}) —— Polymarket、Predict.fun 与 Kalshi 加密涨跌盘逐笔归档（盘口、成交、结算价流），提供免费样本日和托管回测。统计结果与 rounds：CC BY 4.0，署名「outcometick」。代码：MIT。
 """

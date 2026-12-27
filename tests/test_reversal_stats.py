@@ -13,19 +13,21 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from reversal_stats import __main__ as cli  # noqa: E402
-from reversal_stats import polymarket, predict, report  # noqa: E402
+from reversal_stats import kalshi, polymarket, predict, report  # noqa: E402
 from reversal_stats.rounds import detect, read_rounds, tkey  # noqa: E402
 
 DAY = "2026-11-09"
+PREV = "2026-11-08"
 NEXT = "2026-11-10"
 D0 = int(dt.datetime(2026, 11, 9, tzinfo=dt.timezone.utc).timestamp())
 
 
-def gz(path, rows):
+def gz(path, rows, compact=False):
+    """``compact`` writes rows the way the archive does, without spaces."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with gzip.open(path, "wt", encoding="utf-8") as f:
         for r in rows:
-            f.write(json.dumps(r) + "\n")
+            f.write(json.dumps(r, separators=(",", ":") if compact else None) + "\n")
 
 
 def pm_market(start, outcome, tok):
@@ -235,7 +237,172 @@ class PredictTest(unittest.TestCase):
         self.assertEqual(q[(DAY, "BTC")][2:6], [4, 2, 1, 1])
 
 
+class KalshiTest(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        base = os.path.join(self.root, "data", "kalshi")
+        mk = lambda name, start, result, series="KXBTC15M", length=900: {  # noqa: E731
+            "ticker": f"{series}-{name}", "series_ticker": series, "open_ms": start * 1000,
+            "close_ms": (start + length) * 1000, "status": "finalized" if result else "active", "result": result}
+        gz(f"{base}/markets/kalshi-markets-{DAY}.jsonl.gz", [
+            mk("Z", D0 - 900, "yes"),                    # opened the day before: excluded
+            mk("A", D0, "yes"),
+            mk("B", D0 + 900, "no"),
+            mk("C", D0 + 1800, ""),                      # no result yet
+            mk("H", D0, "yes", "KXBTCD", 3600),          # hourly: excluded
+            mk("A", D0, "yes", "KXETH15M"),              # no ETH order book under root: asset skipped
+        ])
+        gz(f"{base}/markets/kalshi-markets-{NEXT}.jsonl.gz", [mk("E", D0 + 86400 - 900, "yes")])
+        snap = lambda t, recv, yes, no: {"ticker": f"KXBTC15M-{t}", "type": "snapshot", "seq": 1, "ts_ms": None, "recv_ms": recv,  # noqa: E731
+                                         "payload": {"msg": {"yes_dollars_fp": yes, "no_dollars_fp": no}}}
+        delta = lambda t, ts, side, px, d: {"ticker": f"KXBTC15M-{t}", "type": "delta", "seq": 2, "ts_ms": ts, "recv_ms": ts + 9,  # noqa: E731
+                                            "payload": {"msg": {"price_dollars": px, "delta_fp": d, "side": side}}}
+        ms = lambda s, off=0: s * 1000 + off  # noqa: E731
+        # A opens at 00:00: its snapshot is in the file of the day before
+        gz(f"{base}/orderbook/KXBTC15M/KXBTC15M-kalshi-orderbook-{PREV}.jsonl.gz", [
+            snap("A", ms(D0 - 60), [["0.9000", "10.00"]], [["0.0500", "5.00"]]),
+            snap("Q", ms(D0 - 60), [["0.9900", "1.00"]], []),                 # not a market of the day
+        ], compact=True)
+        gz(f"{base}/orderbook/KXBTC15M/KXBTC15M-kalshi-orderbook-{DAY}.jsonl.gz", [
+            # A: yes bid 0.90, no bid 0.06 -> yes ask 0.94 -> up mid 0.92
+            delta("A", ms(D0, 1000), "no", "0.0600", "3.00"),
+            # A: yes bid 0.93 -> up mid 0.935
+            delta("A", ms(D0, 2000), "yes", "0.9300", "1.00"),
+            # A: 0.93 pulled -> top back to 0.90 (mid 0.92); then 0.90 pulled -> no yes bid, no mid
+            delta("A", ms(D0, 3000), "yes", "0.9300", "-1.00"),
+            delta("A", ms(D0, 4000), "yes", "0.9000", "-10.00"),
+            # B: snapshot and a change before it opens -> nothing recorded yet
+            snap("B", ms(D0 + 800), [], [["0.9700", "2.00"]]),
+            delta("B", ms(D0 + 850), "yes", "0.0100", "5.00"),
+            # B: first event in the window, not at the top: the standing top is recorded now.
+            # yes bid 0.01, no bid 0.97 -> yes ask 0.03 -> up mid 0.02, down mid 0.98
+            delta("B", ms(D0 + 905), "no", "0.5000", "1.00"),
+            # B: after the close
+            delta("B", ms(D0 + 1800), "no", "0.9990", "1.00"),
+            # C: changes without a snapshot are never priced
+            delta("C", ms(D0 + 1801), "yes", "0.9900", "1.00"),
+        ], compact=True)
+        trade = lambda t, ts, yes, no: {"trade_id": "x", "ticker": f"KXBTC15M-{t}", "created_ms": ts, "yes_price": yes, "no_price": no}  # noqa: E731
+        gz(f"{base}/trades/KXBTC15M/KXBTC15M-kalshi-trades-{DAY}.jsonl.gz", [
+            trade("B", ms(D0 + 910), "0.0100", "0.9900"),
+            trade("B", ms(D0 + 899), "0.0010", "0.9990"),     # before the open
+            trade("A", ms(D0, 500), "0.9100", "0.0900"),
+        ])
+
+    def tearDown(self):
+        shutil.rmtree(self.root)
+
+    def test_rounds(self):
+        rows = {r["slug"]: r for r in kalshi.extract(self.root, DAY, D0, NEXT, prev_day=PREV)}
+        self.assertEqual(sorted(rows), [f"KXBTC15M-{x}" for x in "ABCE"])
+        a, b, c, e = (rows[f"KXBTC15M-{x}"] for x in "ABCE")
+        self.assertEqual((a["asset"], a["start_sec"], a["end_sec"], a["outcome"]), ("BTC", D0, D0 + 900, "up"))
+        self.assertEqual((a["mid_90_side"], a["mid_90_ts_ms"], a["mid_90_px"]), ("up", D0 * 1000 + 1000, "0.92"))
+        self.assertEqual((a["mid_93_side"], a["mid_93_ts_ms"], a["mid_93_px"], a["mid_95_side"]), ("up", D0 * 1000 + 2000, "0.935", ""))
+        self.assertEqual((a["bid_90_px"], a["bid_93_px"], a["bid_95_side"]), ("0.9", "0.93", ""))
+        self.assertEqual((a["samples"], a["peak_up"], a["peak_down"]), (6, "0.935", "0.08"))
+        self.assertEqual((a["trade_90_side"], a["trade_90_ts_ms"], a["trade_90_px"]), ("up", D0 * 1000 + 500, "0.91"))
+        self.assertEqual((b["outcome"], b["mid_98_side"], b["mid_98_ts_ms"], b["mid_98_px"]), ("down", "down", (D0 + 905) * 1000, "0.98"))
+        self.assertEqual((b["bid_95_side"], b["bid_95_px"], b["bid_98_side"], b["samples"]), ("down", "0.97", "", 2))
+        self.assertEqual((b["trade_99_side"], b["trade_99_ts_ms"], b["trade_99_px"]), ("down", (D0 + 910) * 1000, "0.99"))
+        self.assertEqual((c["outcome"], c["samples"], c["bid_99_side"]), ("unknown", 0, ""))
+        self.assertEqual((e["outcome"], e["samples"]), ("up", 0))
+
+    def test_without_the_day_before_a_midnight_market_has_no_quotes(self):
+        rows = {r["slug"]: r for r in kalshi.extract(self.root, DAY, D0, NEXT)}
+        a = rows["KXBTC15M-A"]
+        self.assertEqual((a["samples"], a["mid_90_side"], a["bid_90_side"], a["trade_90_side"]), (0, "", "", "up"))
+        self.assertEqual(rows["KXBTC15M-B"]["mid_98_px"], "0.98")
+
+    def test_a_repeated_snapshot_is_not_a_new_quote_and_time_never_runs_back(self):
+        base = os.path.join(self.root, "data", "kalshi")
+        row = lambda typ, ts, recv, msg: {"ticker": "KXBTC15M-B", "type": typ, "seq": 1, "ts_ms": ts, "recv_ms": recv, "payload": {"msg": msg}}  # noqa: E731
+        top = {"yes_dollars_fp": [["0.9400", "1.00"]], "no_dollars_fp": [["0.0400", "1.00"]]}   # up mid 0.95
+        o = (D0 + 900) * 1000
+        gz(f"{base}/orderbook/KXBTC15M/KXBTC15M-kalshi-orderbook-{DAY}.jsonl.gz", [
+            row("snapshot", None, o + 1100, top),
+            # same top, more depth: replaces the book, records nothing
+            row("snapshot", None, o + 1200, {**top, "yes_dollars_fp": [["0.9400", "1.00"], ["0.5000", "9.00"]]}),
+            # the venue's time is earlier than the receipt of the snapshot it changes
+            row("delta", o + 1150, o + 1300, {"price_dollars": "0.9700", "delta_fp": "1.00", "side": "yes"}),
+        ], compact=True)
+        b = {r["slug"]: r for r in kalshi.extract(self.root, DAY, D0, NEXT, prev_day=PREV)}["KXBTC15M-B"]
+        self.assertEqual((b["samples"], b["mid_95_ts_ms"], b["mid_95_px"]), (4, o + 1100, "0.95"))
+        self.assertEqual((b["bid_95_ts_ms"], b["bid_95_px"]), (o + 1200, "0.97"))
+
+    def test_report_refuses_rounds_of_another_venue(self):
+        out = tempfile.mkdtemp()
+        try:
+            cli.main(["extract", "--venue", "kalshi", "--data", self.root, "--day", DAY, "--out", os.path.join(out, "rounds")])
+            with self.assertRaises(SystemExit) as e:
+                cli.main(["report", "--venue", "polymarket", "--rounds", os.path.join(out, "rounds"), "--out", out])
+            self.assertIn("holds kalshi rounds", str(e.exception))
+            cli.main(["report", "--venue", "kalshi", "--rounds", os.path.join(out, "rounds"), "--out", out])
+            self.assertIn("Kalshi 15-minute", open(os.path.join(out, "README.md"), encoding="utf-8").read())
+        finally:
+            shutil.rmtree(out)
+
+    def test_per_asset_extracts_merge_into_the_same_day_file(self):
+        base = os.path.join(self.root, "data", "kalshi")
+        gz(f"{base}/orderbook/KXETH15M/KXETH15M-kalshi-orderbook-{DAY}.jsonl.gz", [], compact=True)
+        out = tempfile.mkdtemp()
+        try:
+            run = lambda *x: cli.main(["extract", "--venue", "kalshi", "--data", self.root, "--day", DAY, *x])  # noqa: E731
+            run("--out", os.path.join(out, "whole"))
+            run("--assets", "BTC", "--out", os.path.join(out, "btc"))
+            run("--assets", "eth", "--out", os.path.join(out, "eth"))
+            parts = [os.path.join(out, a, f"{DAY}.csv.gz") for a in ("eth", "btc")]
+            self.assertEqual({r["asset"] for r in read_rounds(parts[0])}, {"ETH"})
+            cli.main(["merge", "--venue", "kalshi", "--day", DAY, "--out", os.path.join(out, "merged"), *parts])
+            with open(os.path.join(out, "whole", f"{DAY}.csv.gz"), "rb") as a, open(os.path.join(out, "merged", f"{DAY}.csv.gz"), "rb") as b:
+                self.assertEqual(a.read(), b.read())
+            with self.assertRaises(SystemExit):                     # the same asset twice
+                cli.main(["merge", "--venue", "kalshi", "--day", DAY, "--out", os.path.join(out, "x"), parts[1], parts[1]])
+            with self.assertRaises(SystemExit):                     # rounds of another day
+                cli.main(["merge", "--venue", "kalshi", "--day", NEXT, "--out", os.path.join(out, "x"), *parts])
+            with self.assertRaises(SystemExit):                     # not an asset of the venue
+                run("--assets", "BTC,NEAR", "--out", os.path.join(out, "x"))
+            run("--assets", " btc, BTC", "--out", os.path.join(out, "dup"))
+            self.assertEqual(len(read_rounds(os.path.join(out, "dup", f"{DAY}.csv.gz"))), len(read_rounds(parts[1])))
+            shutil.rmtree(os.path.join(out, "dup"))
+            with self.assertRaises(SystemExit):                     # another venue's rounds
+                cli.main(["merge", "--venue", "polymarket", "--day", DAY, "--out", os.path.join(out, "x"), parts[1]])
+            self.assertFalse(os.path.exists(os.path.join(out, "x")))
+        finally:
+            shutil.rmtree(out)
+
+    def test_a_day_without_rounds_is_an_error(self):
+        out = tempfile.mkdtemp()
+        try:
+            with self.assertRaises(SystemExit) as e:
+                cli.main(["extract", "--venue", "kalshi", "--data", self.root, "--day", "2026-11-20", "--out", out])
+            self.assertIn("no rounds for 2026-11-20", str(e.exception))
+            self.assertEqual(os.listdir(out), [])
+        finally:
+            shutil.rmtree(out)
+
+    def test_report_uses_15_minute_buckets(self):
+        rows = kalshi.extract(self.root, DAY, D0, NEXT, prev_day=PREV)
+        for r in rows:
+            r["date"] = report.day_of(r["start_sec"])
+            for k, v in list(r.items()):
+                r[k] = "" if v is None else str(v)
+        t = report.summarise(rows, kalshi.ROUND_SEC)
+        h, rr = t["by_seconds_to_close"]
+        got = {(r[0], r[1], r[2]): r[3] for r in rr}
+        self.assertEqual((got[("BTC", "90", "600-900")], got[("BTC", "90", "120-300")]), (2, 0))
+        s = {(r[0], r[1]): dict(zip(t["summary"][0], r)) for r in t["summary"][1]}
+        self.assertEqual((s[("ALL", "90")]["settled_rounds"], s[("ALL", "90")]["triggered"], s[("ALL", "90")]["reversed"]), (3, 2, 0))
+
+
 class ReportMathTest(unittest.TestCase):
+    def test_longer_markets_extend_the_buckets(self):
+        self.assertEqual(report.stc_buckets(300), report.STC_BUCKETS)
+        b = report.stc_buckets(900)
+        self.assertEqual(b[-2:], ((300, 600), (600, 900)))
+        self.assertEqual((report.stc_bucket(900, b), report.stc_bucket(300, b), report.stc_bucket(299.9, b)), ("600-900", "300-600", "120-300"))
+        self.assertIsNone(report.stc_bucket(900.5, b))
+
     def test_seconds_to_close_buckets_cover_the_whole_window(self):
         self.assertEqual(report.stc_bucket(300), "120-300")   # trigger at the open
         self.assertEqual(report.stc_bucket(120), "120-300")
@@ -286,6 +453,14 @@ class ReportMathTest(unittest.TestCase):
         self.assertEqual(cli.archive_path("predict", g), "data/predict-fun/orderbook/ETH-5M/" + g["name"])
         self.assertEqual(cli.archive_path("predict", {"name": "predict-markets-2026-11-09.jsonl.gz", "dataset": "markets"}),
                          "data/predict-fun/markets/predict-markets-2026-11-09.jsonl.gz")
+        k = {"name": "KXBTC15M-kalshi-orderbook-2026-12-13.jsonl.gz", "dataset": "orderbook", "asset": "BTC", "interval": "15m"}
+        self.assertEqual(cli.archive_path("kalshi", k), "data/kalshi/orderbook/KXBTC15M/" + k["name"])
+        self.assertEqual(cli.archive_path("kalshi", {"name": "KXBTC15M-kalshi-trades-2026-12-13.jsonl.gz", "dataset": "trades"}),
+                         "data/kalshi/trades/KXBTC15M/KXBTC15M-kalshi-trades-2026-12-13.jsonl.gz")
+        self.assertEqual(cli.archive_path("kalshi", {"name": "kalshi-markets-2026-12-13.jsonl.gz", "dataset": "markets"}),
+                         "data/kalshi/markets/kalshi-markets-2026-12-13.jsonl.gz")
+        self.assertIsNone(cli.archive_path("kalshi", {**k, "name": "KXBTCD-kalshi-orderbook-2026-12-13.jsonl.gz"}))
+        self.assertIsNone(cli.archive_path("kalshi", {"name": "BRTI-kalshi-index-2026-12-13.jsonl.gz", "dataset": "index"}))
 
 
 if __name__ == "__main__":
