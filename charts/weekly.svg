@@ -37,12 +37,12 @@
 <text class="t2" x="471.2" y="334" text-anchor="middle">2026-11-30</text>
 <text class="t2" x="528.4" y="334" text-anchor="middle">2026-12-14</text>
 <text class="t2" x="585.7" y="334" text-anchor="middle">2026-12-28</text>
-<path class="s1" d="M70.3,93.9 L98.9,103.8 L127.6,126.7 L156.2,135.6 L184.8,137.4 L213.5,136.0 L242.1,119.2 L270.7,141.8 L299.4,152.3 L328.0,143.4 L356.6,108.4 L385.3,120.2 L413.9,122.4 L442.5,140.7 L471.2,125.8 L499.8,111.9 L528.4,141.6 L557.1,150.4 L585.7,124.1" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s1" cx="585.7" cy="124.1" r="4" stroke="none"/>
-<text class="t1" x="595.7" y="128.1">90%</text>
-<path class="s2" d="M70.3,225.8 L98.9,230.8 L127.6,234.1 L156.2,228.8 L184.8,234.4 L213.5,223.8 L242.1,220.3 L270.7,227.1 L299.4,231.4 L328.0,223.1 L356.6,204.1 L385.3,216.4 L413.9,225.0 L442.5,240.0 L471.2,227.3 L499.8,224.0 L528.4,234.2 L557.1,244.0 L585.7,240.2" fill="none" stroke-width="2" stroke-linejoin="round"/>
-<circle class="s2" cx="585.7" cy="240.2" r="4" stroke="none"/>
-<text class="t1" x="595.7" y="244.2">95%</text>
+<path class="s1" d="M70.3,93.9 L98.9,103.8 L127.6,126.7 L156.2,135.6 L184.8,137.4 L213.5,136.0 L242.1,119.2 L270.7,141.8 L299.4,152.3 L328.0,143.4 L356.6,108.4 L385.3,120.2 L413.9,122.4 L442.5,140.7 L471.2,125.8 L499.8,111.9 L528.4,141.6 L557.1,150.4 L585.7,123.4" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s1" cx="585.7" cy="123.4" r="4" stroke="none"/>
+<text class="t1" x="595.7" y="127.4">90%</text>
+<path class="s2" d="M70.3,225.8 L98.9,230.8 L127.6,234.1 L156.2,228.8 L184.8,234.4 L213.5,223.8 L242.1,220.3 L270.7,227.1 L299.4,231.4 L328.0,223.1 L356.6,204.1 L385.3,216.4 L413.9,225.0 L442.5,240.0 L471.2,227.3 L499.8,224.0 L528.4,234.2 L557.1,244.0 L585.7,244.0" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="s2" cx="585.7" cy="244.0" r="4" stroke="none"/>
+<text class="t1" x="595.7" y="248.0">95%</text>
 <path class="s3" d="M70.3,316.0 L328.0,287.0 L356.6,290.2 L385.3,212.4 L413.9,316.0 L442.5,316.0 L471.2,316.0 L499.8,316.0" fill="none" stroke-width="2" stroke-linejoin="round"/>
 <circle class="s3" cx="499.8" cy="316.0" r="4" stroke="none"/>
 <text class="t1" x="509.8" y="320.0">99%</text>
